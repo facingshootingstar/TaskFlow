@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Kanban Board</title>
+    <meta name="description" content="Drag-and-drop Kanban task management board with columns, priorities, labels, and localStorage persistence.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">📋 <b>Task<span class="accent">Flow</span></b></span>
+            <span class="badge">Kanban</span>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-sm" onclick="addColumn()">+ Column</button>
+            <button class="btn btn-sm btn-ghost" onclick="clearAll()">🗑️ Clear</button>
+            <button class="btn btn-sm btn-ghost" onclick="exportBoard()">📥 Export</button>
+        </div>
+    </header>
+
+    <main class="board" id="board"></main>
+
+    <!-- Task Modal -->
+    <div class="modal-overlay" id="task-modal" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2 id="modal-title">Add Task</h2>
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="task-title" class="input" placeholder="Task title...">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="task-desc" class="input textarea" placeholder="Details..." rows="3"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="task-priority" class="input">
+                        <option value="low">🟢 Low</option>
+                        <option value="medium" selected>🟡 Medium</option>
+                        <option value="high">🔴 High</option>
+                        <option value="urgent">🔥 Urgent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Label</label>
+                    <select id="task-label" class="input">
+                        <option value="">None</option>
+                        <option value="feature">✨ Feature</option>
+                        <option value="bug">🐛 Bug</option>
+                        <option value="docs">📄 Docs</option>
+                        <option value="design">🎨 Design</option>
+                        <option value="devops">⚙️ DevOps</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" id="modal-submit" onclick="submitTask()">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
